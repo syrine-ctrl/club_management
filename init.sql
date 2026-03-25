@@ -15,3 +15,4 @@ CREATE TABLE IF NOT EXISTS clubs (
     name VARCHAR(100) NOT NULL,
     description TEXT
 );
+INSERT INTO clubs (name, description) VALUES ('Club Football', 'Club de foot local');
