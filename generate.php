@@ -1,3 +1,5 @@
 <?php
-echo password_hash("123456", PASSWORD_DEFAULT);
+$password = "123456"; // mot de passe en clair que tu veux hacher
+$hashed_password = password_hash($password, PASSWORD_DEFAULT);
+echo $hashed_password;
 ?>
