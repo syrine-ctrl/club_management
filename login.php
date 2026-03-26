@@ -10,7 +10,7 @@ if(isset($_POST['login'])){
     $stmt->execute([$email]);
     $user = $stmt->fetch();
 
-if($user && $password === $user['password']){
+if($user && password_verify($password, $user['password'])){
     $_SESSION['user'] = $user['username'];
     header("Location: index.php");
 } else {
