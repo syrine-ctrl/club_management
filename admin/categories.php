@@ -22,6 +22,7 @@ $categories = $stmt->fetchAll();
     <title>Gestion des Catégories - Club Connect</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -32,7 +33,7 @@ $categories = $stmt->fetchAll();
     <li><a href="dashboard.php"><i class="fas fa-home"></i> Accueil</a></li>
     <li class="active"><a href="categories.php"><i class="fas fa-th-list"></i> Catégories</a></li>
     <li><a href="clubs.php"><i class="fas fa-users"></i> Clubs</a></li>
-    <li><a href="../logout.php"><i class="fas fa-sign-out-alt"></i> Déconnexion</a></li>
+    <li><a href="../logout.php" class="logout-link"><i class="fas fa-sign-out-alt"></i> Déconnexion</a></li>
 </ul>
         </ul>
     </div>
