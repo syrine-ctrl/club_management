@@ -23,14 +23,12 @@ session_start();
             <h3>CLUB CONNECT</h3>
             <small>MENU</small>
         </div>
-        <ul class="menu">
-            <li class="active"><a href="dashboard.php"><i class="fas fa-home"></i> Accueil</a></li>
-            <li><a href="#"><i class="fas fa-th-list"></i> Catégories</a></li>
-            <li><a href="#"><i class="fas fa-users"></i> Clubs</a></li>
-            <li><a href="#"><i class="fas fa-calendar-alt"></i> Événements</a></li>
-            <li><a href="#"><i class="fas fa-user-shield"></i> Utilisateurs</a></li>
-            <li><a href="#"><i class="fas fa-cog"></i> Paramètres</a></li>
-            <li style="margin-top: 50px;"><a href="../logout.php"><i class="fas fa-sign-out-alt"></i> Déconnexion</a></li>
+<ul class="menu">
+    <li class="active"><a href="dashboard.php"><i class="fas fa-home"></i> Accueil</a></li>
+    <!-- REMPLACE LE # PAR categories.php ICI -->
+    <li><a href="categories.php"><i class="fas fa-th-list"></i> Catégories</a></li> 
+    <li><a href="clubs.php"><i class="fas fa-users"></i> Clubs</a></li>
+    <li><a href="../logout.php"><i class="fas fa-sign-out-alt"></i> Déconnexion</a></li>
         </ul>
     </div>
 
