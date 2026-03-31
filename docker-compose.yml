@@ -1,7 +1,6 @@
 services:
   web:
     build: .
-    container_name: club_web
     ports:
       - "8080:80"
     volumes:
@@ -11,7 +10,6 @@ services:
 
   db:
     image: mysql:8.0
-    container_name: club_db
     restart: always
     environment:
       MYSQL_ROOT_PASSWORD: root
@@ -23,7 +21,6 @@ services:
 
   phpmyadmin:
     image: phpmyadmin/phpmyadmin
-    container_name: club_phpmyadmin
     restart: always
     ports:
       - "8081:80"
