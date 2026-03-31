@@ -332,7 +332,7 @@ unset($_SESSION['success']);
         <!-- Cartes Statistiques -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-6 gap-4 mb-6">
             <!-- Clubs Actifs -->
-            <div class="p-5 bg-gradient-to-br from-emerald-400 to-teal-500 text-white rounded-2xl shadow-lg shadow-emerald-100 card-hover fade-in">
+            <div class="p-5 bg-gradient-to-br from-emerald-400 to-teal-500 text-white rounded-2xl shadow-lg shadow-emerald-100 card-hover">
                 <div class="flex items-center justify-between">
                     <div>
                         <p class="text-emerald-100 text-xs font-medium">Clubs Actifs</p>
@@ -344,8 +344,9 @@ unset($_SESSION['success']);
                 </div>
             </div>
 
+
             <!-- Utilisateurs -->
-            <div class="p-5 bg-gradient-to-br from-purple-400 to-indigo-500 text-white rounded-2xl shadow-lg shadow-purple-100 card-hover fade-in" style="animation-delay: 0.1s">
+            <div class="p-5 bg-gradient-to-br from-purple-400 to-indigo-500 text-white rounded-2xl shadow-lg shadow-purple-100 card-hover" style="animation-delay: 0.1s">
                 <div class="flex items-center justify-between">
                     <div>
                         <p class="text-purple-100 text-xs font-medium">Utilisateurs</p>
@@ -358,7 +359,7 @@ unset($_SESSION['success']);
             </div>
 
             <!-- Catégories -->
-            <div class="p-5 bg-gradient-to-br from-amber-400 to-orange-500 text-white rounded-2xl shadow-lg shadow-amber-100 card-hover fade-in" style="animation-delay: 0.2s">
+            <div class="p-5 bg-gradient-to-br from-amber-400 to-orange-500 text-white rounded-2xl shadow-lg shadow-amber-100 card-hover" style="animation-delay: 0.2s">
                 <div class="flex items-center justify-between">
                     <div>
                         <p class="text-amber-100 text-xs font-medium">Catégories</p>
@@ -371,7 +372,7 @@ unset($_SESSION['success']);
             </div>
 
             <!-- Événements -->
-            <div class="p-5 bg-gradient-to-br from-rose-400 to-pink-500 text-white rounded-2xl shadow-lg shadow-rose-100 card-hover fade-in" style="animation-delay: 0.3s">
+            <div class="p-5 bg-gradient-to-br from-rose-400 to-pink-500 text-white rounded-2xl shadow-lg shadow-rose-100 card-hover" style="animation-delay: 0.3s">
                 <div class="flex items-center justify-between">
                     <div>
                         <p class="text-rose-100 text-xs font-medium">Événements</p>
@@ -384,7 +385,7 @@ unset($_SESSION['success']);
             </div>
 
             <!-- Participants -->
-            <div class="p-5 bg-gradient-to-br from-cyan-400 to-blue-500 text-white rounded-2xl shadow-lg shadow-cyan-100 card-hover fade-in" style="animation-delay: 0.4s">
+            <div class="p-5 bg-gradient-to-br from-cyan-400 to-blue-500 text-white rounded-2xl shadow-lg shadow-cyan-100 card-hover" style="animation-delay: 0.4s">
                 <div class="flex items-center justify-between">
                     <div>
                         <p class="text-cyan-100 text-xs font-medium">Participants</p>
@@ -397,7 +398,7 @@ unset($_SESSION['success']);
             </div>
 
             <!-- Notifications -->
-            <div class="p-5 bg-white text-slate-600 rounded-2xl border border-slate-200 shadow-sm card-hover fade-in" style="animation-delay: 0.5s">
+            <div class="p-5 bg-white text-slate-600 rounded-2xl border border-slate-200 shadow-sm card-hover" style="animation-delay: 0.5s">
                 <div class="flex items-center justify-between">
                     <div>
                         <p class="text-slate-400 text-xs font-medium">En Attente</p>

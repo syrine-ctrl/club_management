@@ -1263,7 +1263,7 @@ h6 { font-size: 1rem; }
 
 /* 2xl (1536px) */
 @media (min-width: 1536px) {
-    .2xl\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .xl\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 /* Hide on mobile */
@@ -1274,4 +1274,19 @@ h6 { font-size: 1rem; }
 /* Hide on desktop */
 @media (min-width: 768px) {
     .hide-desktop { display: none !important; }
+}
+.card-hover * {
+    opacity: 1 !important;
+}
+
+/* 🔥 FIX SPÉCIFIQUE AUX CARTES */
+.card-hover h3,
+.card-hover p,
+.card-hover span,
+.card-hover i {
+    opacity: 1 !important;
+    color: inherit !important;
+}
+.fade-in * {
+    opacity: 1 !important;
 }
