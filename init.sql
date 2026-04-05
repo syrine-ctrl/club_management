@@ -1,5 +1,6 @@
 -- ============================================
--- CLUB CONNECT - Structure de la Base de Données
+-- CLUB CONNECT - Consolidated Database Schema
+-- Last Update: 2026-04-05
 -- ============================================
 
 -- 1. Table Utilisateurs
@@ -12,20 +13,24 @@ CREATE TABLE IF NOT EXISTS users (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
--- 2. Table Catégories
+-- 2. Table Catégories (CONSOLIDATED)
 CREATE TABLE IF NOT EXISTS categories (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(100) NOT NULL,
+    name VARCHAR(100) NOT NULL UNIQUE,
     icon VARCHAR(50) DEFAULT 'fa-folder',
+    description TEXT DEFAULT NULL,
+    color_theme VARCHAR(50) DEFAULT '#4f46e5',
+    cover_image VARCHAR(255) DEFAULT '',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
--- 3. Table Clubs
+-- 3. Table Clubs (CONSOLIDATED)
 CREATE TABLE IF NOT EXISTS clubs (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(100) NOT NULL,
+    name VARCHAR(100) NOT NULL UNIQUE,
     description TEXT,
     logo VARCHAR(255) DEFAULT NULL,
+    cover_image VARCHAR(255) DEFAULT NULL,
     id_category INT,
     id_owner INT,
     status ENUM('en_attente', 'accepte', 'refuse', 'actif', 'desactive') DEFAULT 'en_attente',
@@ -36,7 +41,7 @@ CREATE TABLE IF NOT EXISTS clubs (
     FOREIGN KEY (id_owner) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
--- 4. Table des Membres (Pour savoir qui est dans quel club)
+-- 4. Table des Membres
 CREATE TABLE IF NOT EXISTS club_members (
     id INT AUTO_INCREMENT PRIMARY KEY,
     id_club INT,
@@ -98,7 +103,7 @@ CREATE TABLE IF NOT EXISTS reviews (
     UNIQUE KEY unique_review (id_event, id_user)
 ) ENGINE=InnoDB;
 
--- 9. Table LOGS ACTIVITÉS (pour suivre les actions des organisateurs)
+-- 9. Table LOGS ACTIVITÉS
 CREATE TABLE IF NOT EXISTS activity_logs (
     id INT AUTO_INCREMENT PRIMARY KEY,
     id_user INT NOT NULL,
@@ -107,8 +112,8 @@ CREATE TABLE IF NOT EXISTS activity_logs (
     entity_type ENUM('club', 'event', 'category', 'club_request') NOT NULL,
     entity_id INT,
     description TEXT,
-    old_values JSON DEFAULT NULL,
-    new_values JSON DEFAULT NULL,
+    old_values TEXT DEFAULT NULL,
+    new_values TEXT DEFAULT NULL,
     ip_address VARCHAR(45) DEFAULT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (id_user) REFERENCES users(id) ON DELETE CASCADE,
@@ -156,93 +161,43 @@ CREATE TABLE IF NOT EXISTS club_stats (
 ) ENGINE=InnoDB;
 
 -- ============================================
--- DONNÉES DE TEST
+-- IDEMPOTENT DATA SEEDING
 -- ============================================
 
--- Admin (password: 123456)
-INSERT INTO users (username, email, password, role) VALUES
-('isitcom', 'isitcom@club.com', '$2y$10$Kr0zX.4vSr7IA26QTNnYC.7WvQBoxM0ayTTy4Z/.i5lY2nTYJLQPC', 'admin')
-ON DUPLICATE KEY UPDATE username=username;
+-- Admin
+INSERT INTO users (id, username, email, password, role) VALUES
+(1, 'isitcom', 'isitcom@club.com', '$2y$10$Kr0zX.4vSr7IA26QTNnYC.7WvQBoxM0ayTTy4Z/.i5lY2nTYJLQPC', 'admin')
+ON DUPLICATE KEY UPDATE username=VALUES(username);
 
--- Organisateur de test
-INSERT INTO users (username, email, password, role) VALUES
-('ahmed_org', 'ahmed@test.com', '$2y$10$Kr0zX.4vSr7IA26QTNnYC.7WvQBoxM0ayTTy4Z/.i5lY2nTYJLQPC', 'organisateur')
-ON DUPLICATE KEY UPDATE username=username;
+-- Test Organizer
+INSERT INTO users (id, username, email, password, role) VALUES
+(2, 'ahmed_org', 'ahmed@test.com', '$2y$10$Kr0zX.4vSr7IA26QTNnYC.7WvQBoxM0ayTTy4Z/.i5lY2nTYJLQPC', 'organisateur')
+ON DUPLICATE KEY UPDATE username=VALUES(username);
 
--- Utilisateur test
-INSERT INTO users (username, email, password, role) VALUES
-('fatima_user', 'fatima@test.com', '$2y$10$Kr0zX.4vSr7IA26QTNnYC.7WvQBoxM0ayTTy4Z/.i5lY2nTYJLQPC', 'utilisateur')
-ON DUPLICATE KEY UPDATE username=username;
+-- Test User
+INSERT INTO users (id, username, email, password, role) VALUES
+(3, 'fatima_user', 'fatima@test.com', '$2y$10$Kr0zX.4vSr7IA26QTNnYC.7WvQBoxM0ayTTy4Z/.i5lY2nTYJLQPC', 'utilisateur')
+ON DUPLICATE KEY UPDATE username=VALUES(username);
 
--- Catégories
-INSERT INTO categories (name, icon) VALUES
-('Sport', 'fa-soccer-ball'),
-('Culture', 'fa-theater-masks'),
-('Technologie', 'fa-laptop-code'),
-('Arts', 'fa-palette'),
-('Sciences', 'fa-flask'),
-('Musique', 'fa-music'),
-('Jeux', 'fa-gamepad'),
-('Entrepreneuriat', 'fa-briefcase')
-ON DUPLICATE KEY UPDATE name=name;
+-- Categories
+INSERT INTO categories (id, name, icon) VALUES
+(1, 'Sport', 'fa-soccer-ball'),
+(2, 'Culture', 'fa-theater-masks'),
+(3, 'Technologie', 'fa-laptop-code'),
+(4, 'Arts', 'fa-palette'),
+(5, 'Sciences', 'fa-flask'),
+(6, 'Musique', 'fa-music'),
+(7, 'Jeux', 'fa-gamepad'),
+(8, 'Entrepreneuriat', 'fa-briefcase')
+ON DUPLICATE KEY UPDATE name=VALUES(name);
 
--- Clubs de test
-INSERT INTO clubs (name, description, id_category, id_owner, status) VALUES
-('Club Football ISITCOM', 'Club de foot de l''ISITCOM - Rejoignez-nous pour des matchs hebdomadaires!', 1, 2, 'actif'),
-('Club Robotique', 'Innovation et tech - Construisez vos rêves robots!', 3, 2, 'actif'),
-('Club Théâtre', 'Expression artistique et improvisation', 2, 2, 'en_attente'),
-('Club Coding', 'Apprenez à coder ensemble', 3, 2, 'desactive')
-ON DUPLICATE KEY UPDATE name=name;
+-- Clubs
+INSERT INTO clubs (id, name, description, id_category, id_owner, status) VALUES
+(1, 'Club Football ISITCOM', 'Club de foot de l''ISITCOM', 1, 2, 'actif'),
+(2, 'Club Robotique', 'Innovation et tech', 3, 2, 'actif'),
+(3, 'Club Théâtre', 'Expression artistique', 2, 2, 'en_attente'),
+(4, 'Club Coding', 'Apprenez à coder ensemble', 3, 2, 'desactive')
+ON DUPLICATE KEY UPDATE name=VALUES(name);
 
--- Événements de test
-INSERT INTO events (id_club, title, description, event_date, location, capacity, status) VALUES
-(1, 'Tournoi Inter-Fac', 'Grand tournoi de football entre facultés', '2026-04-15 14:00:00', 'Stade Municipal', 100, 'recent'),
-(1, 'Match Amical', 'Match amical contre le club de l''ENSA', '2026-03-20 10:00:00', 'Terrain ISITCOM', 50, 'past'),
-(2, 'Hackathon 2026', '24h de coding intensif', '2026-04-20 09:00:00', 'Lab Informatique', 30, 'recent'),
-(2, 'Workshop Python', 'Initiation à Python pour débutants', '2026-03-10 14:00:00', 'Salle A12', 25, 'past')
-ON DUPLICATE KEY UPDATE title=title;
-
--- Mises à jour des stats clubs
-INSERT INTO club_stats (id_club, view_count, total_participants, total_events, avg_rating) VALUES
-(1, 450, 85, 2, 4.50),
-(2, 320, 45, 2, 4.20),
-(3, 0, 0, 0, 0.00),
-(4, 150, 20, 0, 3.80)
-ON DUPLICATE KEY UPDATE id_club=id_club;
-
--- Statistiques site (derniers 7 jours)
-INSERT INTO site_stats (stat_date, page_views, unique_visitors, registered_users, active_reservations) VALUES
-(DATE_SUB(CURDATE(), INTERVAL 6 DAY), 120, 45, 15, 8),
-(DATE_SUB(CURDATE(), INTERVAL 5 DAY), 150, 52, 18, 12),
-(DATE_SUB(CURDATE(), INTERVAL 4 DAY), 180, 60, 20, 15),
-(DATE_SUB(CURDATE(), INTERVAL 3 DAY), 200, 70, 22, 18),
-(DATE_SUB(CURDATE(), INTERVAL 2 DAY), 170, 58, 21, 14),
-(DATE_SUB(CURDATE(), INTERVAL 1 DAY), 220, 75, 23, 20),
-(CURDATE(), 250, 80, 25, 22)
-ON DUPLICATE KEY UPDATE stat_date=stat_date;
-
--- Réservations de test
-INSERT INTO reservations (id_event, id_user, status) VALUES
-(1, 3, 'confirmed'),
-(1, 2, 'confirmed'),
-(3, 3, 'confirmed')
-ON DUPLICATE KEY UPDATE status=status;
-
--- Avis de test
-INSERT INTO reviews (id_event, id_user, rating, comment) VALUES
-(2, 3, 5, 'Super match! L''équipe était top!'),
-(4, 3, 4, 'Très bon workshop, j''ai appris beaucoup.')
-ON DUPLICATE KEY UPDATE id_event=id_event;
-
--- Logs d'activité
-INSERT INTO activity_logs (id_user, id_club, action_type, entity_type, entity_id, description) VALUES
-(2, 1, 'create', 'event', 1, 'A créé l''événement "Tournoi Inter-Fac"'),
-(2, 1, 'update', 'event', 1, 'A modifié la description de "Tournoi Inter-Fac"'),
-(2, 2, 'create', 'event', 3, 'A créé l''événement "Hackathon 2026"')
-ON DUPLICATE KEY UPDATE id_user=id_user;
-
--- Notifications
-INSERT INTO notifications (user_id, type, title, message, related_id, related_type) VALUES
-(NULL, 'club_request', 'Nouvelle demande de club', 'Ahmed a demandé à créer le club "Club Théâtre"', 3, 'club'),
-(NULL, 'system', 'Bienvenue Admin', 'Bienvenue sur Club Connect!', NULL, 'system')
-ON DUPLICATE KEY UPDATE type=type;
+-- Re-assign stats for seeded clubs
+INSERT IGNORE INTO club_stats (id_club) VALUES (1), (2), (3), (4);

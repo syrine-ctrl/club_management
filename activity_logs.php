@@ -8,7 +8,7 @@ require "config.php";
 
 // Vérification admin
 if (!isset($_SESSION['user_id']) || !isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
-    header("Location: ../login.php");
+    header("Location: login.php");
     exit;
 }
 
@@ -94,6 +94,12 @@ try {
     <script src="js/script.js"></script>
 </head>
 <body class="bg-slate-50 font-sans text-slate-800">
+	<div id="loader" class="fixed inset-0 z-[100] bg-white flex items-center justify-center">
+        	<div class="flex flex-col items-center">
+            		<div class="w-12 h-12 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin"></div>
+            		<p class="mt-4 font-bold text-indigo-600 tracking-widest">CLUBY.TN</p>
+        	</div>
+    	</div>
 
     <!-- Navigation -->
     <nav class="bg-white border-b border-slate-100 px-6 py-3 flex justify-between items-center sticky top-0 z-40">
@@ -105,16 +111,25 @@ try {
                 <h1 class="text-xl font-bold tracking-tight text-indigo-600">CLUB CONNECT</h1>
             </a>
             <div class="hidden md:flex gap-5 text-sm font-medium text-slate-500">
-                <a href="dashboard.php" class="hover:text-indigo-600 transition">Vue d'ensemble</a>
-                <a href="categories.php" class="hover:text-indigo-600 transition">Catégories</a>
-                <a href="clubs.php" class="hover:text-indigo-600 transition">Clubs</a>
-                <a href="events.php" class="hover:text-indigo-600 transition">Événements</a>
-                <a href="requests.php" class="hover:text-indigo-600 transition">Demandes</a>
-                <a href="activity_logs.php" class="text-indigo-600 border-b-2 border-indigo-600 pb-1">Activités</a>
+                <a href="dashboard.php" class="hover:text-indigo-600 transition flex items-center gap-1">
+                    <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Vue d'ensemble</a>
+                <a href="categories.php" class="hover:text-indigo-600 transition flex items-center gap-1">
+                    <i data-lucide="folder" class="w-4 h-4"></i> Catégories
+                </a>
+                <a href="clubs.php" class="hover:text-indigo-600 transition flex items-center gap-1">
+                    <i data-lucide="users" class="w-4 h-4"></i> Clubs
+                </a>
+                <a href="events.php"class="hover:text-indigo-600transition flex items-center gap-1">
+                    <i data-lucide="calendar" class="w-4 h-4"></i> Événements
+                </a>
+                <a href="requests.php" class="hover:text-indigo-600 transition flex items-center gap-1">
+                    <i data-lucide="inbox" class="w-4 h-4"></i> Demandes</a>
+                <a href="activity_logs.php" class="text-indigo-600 border-b-2 border-indigo-600 pb-1 flex items-center gap-1">
+                    <i data-lucide="activity" class="w-4 h-4"></i> Activités</a>
             </div>
         </div>
         <div class="flex items-center gap-4">
-            <a href="../logout.php" class="p-2 hover:bg-rose-50 text-slate-400 hover:text-rose-500 rounded-lg transition">
+            <a href="logout.php" class="p-2 hover:bg-rose-50 text-slate-400 hover:text-rose-500 rounded-lg transition">
                 <i data-lucide="log-out" class="w-5 h-5"></i>
             </a>
         </div>
@@ -329,6 +344,13 @@ try {
 
     <script>
         lucide.createIcons();
+
+// Masquer le loader après chargement
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            loader.style.opacity = '0';
+            setTimeout(() => loader.style.visibility = 'hidden', 500);
+        });
     </script>
 </body>
 </html>

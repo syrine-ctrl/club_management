@@ -9,7 +9,7 @@ require "config.php";
 
 // Vérification admin
 if (!isset($_SESSION['user_id']) || !isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
-    header("Location: ../login.php");
+    header("Location: login.php");
     exit;
 }
 
@@ -216,6 +216,12 @@ unset($_SESSION['success']);
     <script src="js/script.js"></script>
 </head>
 <body class="bg-slate-50 font-sans text-slate-800">
+	<div id="loader" class="fixed inset-0 z-[100] bg-white flex items-center justify-center">
+        	<div class="flex flex-col items-center">
+            		<div class="w-12 h-12 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin"></div>
+            		<p class="mt-4 font-bold text-indigo-600 tracking-widest">CLUBY.TN</p>
+        	</div>
+    	</div>
 
     <!-- Navigation -->
     <nav class="glass sticky top-0 z-50 border-b border-slate-100 px-6 py-3 flex justify-between items-center animate__animated animate__fadeInDown">
@@ -296,7 +302,7 @@ unset($_SESSION['success']);
                     <?= strtoupper(substr($_SESSION['username'], 0, 2)) ?>
                 </div>
                 <span class="text-sm font-semibold hidden md:inline"><?= htmlspecialchars($_SESSION['username']) ?></span>
-                <a href="../logout.php" class="ml-2 p-2 hover:bg-rose-50 text-slate-400 hover:text-rose-500 rounded-lg transition" title="Déconnexion">
+                <a href="logout.php" class="ml-2 p-2 hover:bg-rose-50 text-slate-400 hover:text-rose-500 rounded-lg transition" title="Déconnexion">
                     <i data-lucide="log-out" class="w-4 h-4"></i>
                 </a>
             </div>
@@ -332,7 +338,7 @@ unset($_SESSION['success']);
         <!-- Cartes Statistiques -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-6 gap-4 mb-6">
             <!-- Clubs Actifs -->
-            <div class="p-5 bg-gradient-to-br from-emerald-400 to-teal-500 text-white rounded-2xl shadow-lg shadow-emerald-100 card-hover">
+            <div class="p-5 bg-gradient-to-br from-emerald-400 to-teal-500 text-white rounded-2xl shadow-lg shadow-emerald-100 card-hover fade-in">
                 <div class="flex items-center justify-between">
                     <div>
                         <p class="text-emerald-100 text-xs font-medium">Clubs Actifs</p>
@@ -344,9 +350,8 @@ unset($_SESSION['success']);
                 </div>
             </div>
 
-
             <!-- Utilisateurs -->
-            <div class="p-5 bg-gradient-to-br from-purple-400 to-indigo-500 text-white rounded-2xl shadow-lg shadow-purple-100 card-hover" style="animation-delay: 0.1s">
+            <div class="p-5 bg-gradient-to-br from-purple-400 to-indigo-500 text-white rounded-2xl shadow-lg shadow-purple-100 card-hover fade-in" style="animation-delay: 0.1s">
                 <div class="flex items-center justify-between">
                     <div>
                         <p class="text-purple-100 text-xs font-medium">Utilisateurs</p>
@@ -359,7 +364,7 @@ unset($_SESSION['success']);
             </div>
 
             <!-- Catégories -->
-            <div class="p-5 bg-gradient-to-br from-amber-400 to-orange-500 text-white rounded-2xl shadow-lg shadow-amber-100 card-hover" style="animation-delay: 0.2s">
+            <div class="p-5 bg-gradient-to-br from-amber-400 to-orange-500 text-white rounded-2xl shadow-lg shadow-amber-100 card-hover fade-in" style="animation-delay: 0.2s">
                 <div class="flex items-center justify-between">
                     <div>
                         <p class="text-amber-100 text-xs font-medium">Catégories</p>
@@ -372,7 +377,7 @@ unset($_SESSION['success']);
             </div>
 
             <!-- Événements -->
-            <div class="p-5 bg-gradient-to-br from-rose-400 to-pink-500 text-white rounded-2xl shadow-lg shadow-rose-100 card-hover" style="animation-delay: 0.3s">
+            <div class="p-5 bg-gradient-to-br from-rose-400 to-pink-500 text-white rounded-2xl shadow-lg shadow-rose-100 card-hover fade-in" style="animation-delay: 0.3s">
                 <div class="flex items-center justify-between">
                     <div>
                         <p class="text-rose-100 text-xs font-medium">Événements</p>
@@ -385,7 +390,7 @@ unset($_SESSION['success']);
             </div>
 
             <!-- Participants -->
-            <div class="p-5 bg-gradient-to-br from-cyan-400 to-blue-500 text-white rounded-2xl shadow-lg shadow-cyan-100 card-hover" style="animation-delay: 0.4s">
+            <div class="p-5 bg-gradient-to-br from-cyan-400 to-blue-500 text-white rounded-2xl shadow-lg shadow-cyan-100 card-hover fade-in" style="animation-delay: 0.4s">
                 <div class="flex items-center justify-between">
                     <div>
                         <p class="text-cyan-100 text-xs font-medium">Participants</p>
@@ -398,7 +403,7 @@ unset($_SESSION['success']);
             </div>
 
             <!-- Notifications -->
-            <div class="p-5 bg-white text-slate-600 rounded-2xl border border-slate-200 shadow-sm card-hover" style="animation-delay: 0.5s">
+            <div class="p-5 bg-white text-slate-600 rounded-2xl border border-slate-200 shadow-sm card-hover fade-in" style="animation-delay: 0.5s">
                 <div class="flex items-center justify-between">
                     <div>
                         <p class="text-slate-400 text-xs font-medium">En Attente</p>
@@ -751,6 +756,13 @@ unset($_SESSION['success']);
             duration: 0.5,
             ease: 'power2.out'
         });
+// Masquer le loader après chargement
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            loader.style.opacity = '0';
+            setTimeout(() => loader.style.visibility = 'hidden', 500);
+        });
+
     </script>
 
 </body>
